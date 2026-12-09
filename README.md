@@ -1,27 +1,44 @@
-# AI Memory
+# **AI Memory Initiative**
 
-A Quantum AI Institute initiative, chaired by Philip Rathle, CTO of Neo4j.
+An initiative of the [Quantum AI Institute (QAI)](https://joinquantum.ai/), a global institute focused on the infrastructure layer of AI.
 
-> **Status:** Early. Scope is being defined.
+## **Overview**
 
-## What this is
+The AI Memory Initiative brings together builders, researchers and operators to tackle shared challenges in AI memory that no single organization can solve alone.
 
-[PLACEHOLDER, PHILIP: two or three sentences on the problem this initiative
-works on and what it will produce.]
+Our work is vendor-neutral and focuses on shared technical foundations, with particular attention to safety, security, privacy, reliability, interoperability and user agency.
 
-## Repository layout
+See the [charter](CHARTER.md) for our mission, objectives, scope and operating principles.
 
-| Folder | Contents |
-|---|---|
-| `research/` | Background reading and prior art |
-| `spec/` | Draft specifications |
-| `prototypes/` | Experimental implementations |
-| `docs/` | Working notes and meeting records |
+## **Current work**
 
-## Contributing
+**Publication date:** December 22, 2026  
+**Launch date:** January 5, 2027
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+| Deliverable | Description |
+| ----- | ----- |
+| Principles | Guiding principles for creating and revising definitions |
+| Use Cases | Representative applications, needs and challenges that are informing the first set of definitions |
+| Terminology | Shared definitions and technical vocabulary |
 
-## License
+## **Initiative leadership**
 
-Documents CC BY 4.0. Code Apache 2.0.
+**Technical Chair**
+
+* Philip Rathle — CTO, Neo4j
+
+**Technical Vice Chairs**
+
+* Vasilije Markovic - Cofounder and CEO, Cognee
+* Charles Fan - Cofounder and CEO, Memverge
+* Vince Lynch - Founder and CEO, IV.AI
+
+Learn more about our steering committee and broader technical coalition on the [QAI website](https://joinquantum.ai/).
+
+## **Contributing**
+
+We welcome engagement from developers, industry practitioners, researchers, and organizations interested in advancing AI memory responsibly and for broad benefit.
+
+Feedback and technical discussions are welcome through GitHub.
+
+Organizations and individuals interested in collaborating with the initiative, joining the QAI Technical Coalition or sponsoring can connect with Kwiri Yang at kwiri@joinquantum.ai.
