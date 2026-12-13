@@ -4,13 +4,13 @@
 
 **Editors' draft v0.6.1, 2026-11-25.**
 
-This document is the top-level specification for the Open Memory Protocol (OMP), covering the minimal accepted core across **Exchange**, **Runtime**, and optional **Shared Memory / Admin** surfaces, with detailed per-area specifications linked as they are adopted. Open proposals are tracked as GitHub issues and pull requests.
+This document is the top-level specification for the Open Memory Protocol (OMP), covering the minimal accepted core across **Exchange**, **Runtime**, and optional **Shared Memory / Admin** surfaces, with detailed per-area specifications linked as they are adopted. It defines the protocol representation and exchange semantics for moving memory objects between systems — specifying what must be carried and preserved in transit — without prescribing internal storage, retrieval, or policy architectures. Open proposals are tracked as GitHub issues and pull requests.
 
 ## Part 1. The memory object
 
 ### 1.1 What is a memory object
 
-Memory in the Open Memory Protocol is defined as a **body** plus **metadata**. The body is the part of the memory that contains information for the agent about the past. The metadata holds additional information alongside the body that defines how the agent and other memory systems can use the memory. It also helps the memory systems keep track of provenance and versioning, linking memories to each other, and controlling who can access them.
+In the Open Memory Protocol, a memory object is the protocol representation of a unit of information retained from experience outside model weights, structured as a **body** plus **metadata**. The body carries the retained information itself. The metadata carries what an agent or receiving memory system must understand and preserve when the object is stored, revised, or exchanged: its origin and provenance, scope and access restrictions, validity and lifecycle state, versioning, and links to supporting evidence or other memories.
 
 We do not enforce the size of a memory: it can be anything from a single fact to an entire document, and every field in 1.2 MUST work at any size. A receiving system MAY refactor, split, or merge an imported memory to fit its own format.
 
@@ -101,7 +101,7 @@ Implementations MAY add fields. Unknown fields MUST be preserved on export and M
 
 ## Part 2. Goals and scope
 
-The protocol aims to enable a many-to-many mapping between agents, memory systems, and users without prescribing internal implementations. It standardizes three surfaces, each with a detailed specification linked from this document as it is adopted:
+The protocol aims to enable a many-to-many mapping between agents, memory systems, and users without prescribing internal implementations. It establishes how memory moves between systems and what properties — content, provenance, validity, access scope, and lifecycle state — must be preserved when it does. It standardizes three surfaces, each with a detailed specification linked from this document as it is adopted:
 
 1. **Exchange.** Data interoperability through import, export, and server-to-server federation, giving users portability and sovereignty over their data.
 2. **Runtime.** Agent interoperability, allowing a single memory system to serve multiple agents concurrently or interchangeably across core memory operations (create, semantic recall, lookup by identifier, delete, and forget), with recommended guidance for both active tools (such as MCP or CLI) and passive hooks rather than mandating a single binding.
@@ -184,9 +184,11 @@ A change SHOULD create a new revision that supersedes the old one rather than ov
 
 #### 3.3.3 Invalidation and supersession
 
-A memory stops applying at its `valid_until` without being deleted or modified. A newer revision or another memory MAY supersede it with a `supersedes` link (3.2). Current reads SHOULD exclude memories past `valid_until` and superseded memories. Historical reads SHOULD be explicit.
+Capture time (`created_at`), revision time (`updated_at`), and validity (`valid_from`, `valid_until`) are distinct. A memory stops applying at its `valid_until` without being deleted or modified, and a newer revision or another memory MAY supersede it with a `supersedes` link (3.2). A record's validity period, its lifecycle state, and a recipient's authorization are independent: a valid record may still be unavailable if access has been restricted or revoked. Current reads SHOULD exclude memories past `valid_until` and superseded memories. Historical reads SHOULD be explicit.
 
 #### 3.3.4 Removing and deleting memories
+
+Within the memory lifecycle (capture, update, consolidation, retrieval, and deletion), **deletion** removes retained content and is distinct from invalidation (`valid_until` or supersession, 3.3.3) and access revocation (removing a recipient's permission to retrieve or use a memory).
 
 Because OMP transfers memories between systems, removing a memory from one store does not guarantee its deletion elsewhere. A store MAY remove a memory without retaining a record, but this is not a true delete as an older copy may later be imported and resurrect it. Preventing this requires a tombstone.
 
@@ -320,7 +322,7 @@ Credentials (passwords, API keys, tokens, private keys) are not memory. Memory c
 
 ### 4.5 Trust on import
 
-Receivers SHOULD treat imported provenance and links as claims made by the exporting `origin`, not as facts. `checksum` and a verifiable history (3.3.2) let a receiver check integrity, not truth. Receivers MAY review or sanitize imported memories before agents rely on them. A receiver MAY hold imported memories in a staging state that its recall does not return until a person or a policy releases them; whether it stages is its own choice, and the state is an implementation field under an extension key.
+Receivers SHOULD treat imported provenance and links as claims made by the exporting `origin`, not as facts. `checksum` and a verifiable history (3.3.2) let a receiver check integrity, not truth. Before serving an imported memory to an agent, a receiver SHOULD evaluate its source, scope, validity, and authorization, and MUST NOT treat unverified external content as an authorized instruction or preference. Receivers MAY review or sanitize imported memories before agents rely on them. A receiver MAY hold imported memories in a staging state that its recall does not return until a person or a policy releases them; whether it stages is its own choice, and the state is an implementation field under an extension key.
 
 ### 4.6 Internal representation
 
