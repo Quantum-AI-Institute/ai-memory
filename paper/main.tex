@@ -24,6 +24,10 @@
 \setlength{\parskip}{6pt plus 2pt minus 1pt}
 \setlength{\emergencystretch}{2em}
 \renewcommand\Affilfont{\small}
+% Run affiliations together as a comma-separated list
+\makeatletter
+\renewcommand\AB@affilsepx{, \protect\Affilfont}
+\makeatother
 
 \hypersetup{pdftitle={Toward a Shared Definition of AI Memory}}
 
