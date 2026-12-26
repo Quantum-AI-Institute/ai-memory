@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="784" viewBox="-9 -9 414 392" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role="img" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Figure 2. Illustrative outcomes of sharing an AI memory entity, revoking access and moving the entity to another provider</title>
+<desc>Diagram in 3 panels. In panel a, Provider A shares a memory entity with Provider B. Provider B received and could interpret the content, the source and history, and the access policy. It received the embedding and could not interpret it. In panel b, access is revoked in 4 steps. In step 1 the owner, or an authorized actor, directs Provider A to revoke access. Provider A ends access to its own copy. In step 2 it requests revocation from Provider B and from every other provider it shared the entity with, and each ends access to its own copy. In step 3 Provider B reports back. The other providers have not reported yet, which a dotted arrow shows. In step 4 Provider A reports to the owner what is confirmed and what is not. For the shared copy at Provider B, access ended and was confirmed. For the derived summary at Provider B, notice was received and enforcement is unconfirmed. For the backup at another provider, status is unknown. In panel c, the owner directs a move. Provider A no longer holds the entity and Provider B holds the transferred entity.</desc>
+<rect width="414" height="392" fill="#FFFFFF" x="-9" y="-9"/>
+<text x="2" y="11" font-size="10" font-weight="bold" fill="#1A1A1A">a</text>
+<text x="14" y="11" font-size="9.5" font-weight="bold" fill="#1A1A1A">Provider A shares the entity with Provider B</text>
+<rect x="2" y="40" width="80" height="38" rx="3" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="1"/>
+<text x="18.155" y="55.5" font-size="9.5" font-weight="bold" fill="#1A1A1A" text-anchor="start">Provider A</text>
+<text x="11.730" y="68.5" font-size="9" fill="#1A1A1A" text-anchor="start">holds the entity</text>
+<rect x="140" y="19" width="254" height="84" rx="3" fill="#EDF3F9" stroke="#1F5C99" stroke-width="1"/>
+<text x="148" y="33" font-size="9.5" font-weight="bold" fill="#1F5C99">Provider B</text>
+<text x="248.238" y="33" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="start">Received</text>
+<text x="314.751" y="33" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="start">Could interpret</text>
+<path d="M82.00 59.00 L133.50 59.00" fill="none" stroke="#1F5C99" stroke-width="1.5" stroke-linejoin="round"/><path d="M140.00 59.00 L133.50 62.00 L133.50 56.00 Z" fill="#1F5C99"/>
+<text x="95.493" y="54" font-size="9" fill="#1F5C99" text-anchor="start">shares</text>
+<text x="148" y="49" font-size="9" fill="#1A1A1A">Content</text>
+<circle cx="258" cy="45.8" r="3.4" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1"/>
+<text x="266" y="49" font-size="9" fill="#1A1A1A">yes</text>
+<circle cx="337" cy="45.8" r="3.4" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1"/>
+<text x="345" y="49" font-size="9" fill="#1A1A1A">yes</text>
+<text x="148" y="64" font-size="9" fill="#1A1A1A">Source and history</text>
+<circle cx="258" cy="60.8" r="3.4" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1"/>
+<text x="266" y="64" font-size="9" fill="#1A1A1A">yes</text>
+<circle cx="337" cy="60.8" r="3.4" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1"/>
+<text x="345" y="64" font-size="9" fill="#1A1A1A">yes</text>
+<text x="148" y="79" font-size="9" fill="#1A1A1A">Access policy</text>
+<circle cx="258" cy="75.8" r="3.4" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1"/>
+<text x="266" y="79" font-size="9" fill="#1A1A1A">yes</text>
+<circle cx="337" cy="75.8" r="3.4" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1"/>
+<text x="345" y="79" font-size="9" fill="#1A1A1A">yes</text>
+<text x="148" y="94" font-size="9" fill="#1A1A1A">Embedding</text>
+<circle cx="258" cy="90.8" r="3.4" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1"/>
+<text x="266" y="94" font-size="9" fill="#1A1A1A">yes</text>
+<circle cx="337" cy="90.8" r="3.4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1"/>
+<text x="345" y="94" font-size="9" fill="#1A1A1A">no</text>
+<text x="2" y="127" font-size="10" font-weight="bold" fill="#1A1A1A">b</text>
+<text x="14" y="127" font-size="9.5" font-weight="bold" fill="#1A1A1A">The owner revokes access and every provider acts on its own copy</text>
+<rect x="2" y="156" width="80" height="50" rx="3" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="1"/>
+<text x="27.219" y="172" font-size="9.5" font-weight="bold" fill="#1A1A1A" text-anchor="start">Owner</text>
+<text x="15.734" y="185" font-size="9" fill="#1A1A1A" text-anchor="start">or authorized</text>
+<text x="31.996" y="196" font-size="9" fill="#1A1A1A" text-anchor="start">actor</text>
+<rect x="134" y="135" width="88" height="92" rx="3" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="1"/>
+<text x="154.155" y="158" font-size="9.5" font-weight="bold" fill="#1A1A1A" text-anchor="start">Provider A</text>
+<text x="147.983" y="173" font-size="9" fill="#1A1A1A" text-anchor="start">ends access to</text>
+<text x="142.314" y="184" font-size="9" fill="#1A1A1A" text-anchor="start">its own copy, then</text>
+<text x="138.985" y="195" font-size="9" fill="#1A1A1A" text-anchor="start">asks every provider</text>
+<text x="151.488" y="206" font-size="9" fill="#1A1A1A" text-anchor="start">it shared with</text>
+<path d="M82.00 173.00 L127.50 173.00" fill="none" stroke="#1F5C99" stroke-width="1.5" stroke-linejoin="round"/><path d="M134.00 173.00 L127.50 176.00 L127.50 170.00 Z" fill="#1F5C99"/>
+<text x="89.993" y="168" font-size="9" fill="#1F5C99" text-anchor="start">1 directs</text>
+<path d="M134.00 189.00 L88.50 189.00" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-linejoin="round"/><path d="M82.00 189.00 L88.50 186.00 L88.50 192.00 Z" fill="#4D4D4D"/>
+<text x="91.242" y="201" font-size="9" fill="#1A1A1A" text-anchor="start">4 reports</text>
+<rect x="288" y="135" width="106" height="41" rx="3" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="1"/>
+<text x="316.978" y="151" font-size="9.5" font-weight="bold" fill="#1A1A1A" text-anchor="start">Provider B</text>
+<text x="294.477" y="165" font-size="9" fill="#1A1A1A" text-anchor="start">ends access to its copy</text>
+<path d="M222.00 149.00 L281.50 149.00" fill="none" stroke="#1F5C99" stroke-width="1.5" stroke-linejoin="round"/><path d="M288.00 149.00 L281.50 152.00 L281.50 146.00 Z" fill="#1F5C99"/>
+<text x="231.987" y="144.5" font-size="9" fill="#1F5C99" text-anchor="start">2 requests</text>
+<path d="M288.00 162.00 L228.50 162.00" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-linejoin="round"/><path d="M222.00 162.00 L228.50 159.00 L228.50 165.00 Z" fill="#4D4D4D"/>
+<text x="239.242" y="173" font-size="9" fill="#1A1A1A" text-anchor="start">3 reports</text>
+<rect x="288" y="186" width="106" height="41" rx="3" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="1"/>
+<text x="305.365" y="202" font-size="9.5" font-weight="bold" fill="#1A1A1A" text-anchor="start">Other providers</text>
+<text x="316.234" y="216" font-size="9" fill="#1A1A1A" text-anchor="start">do the same</text>
+<path d="M222.00 200.00 L281.50 200.00" fill="none" stroke="#1F5C99" stroke-width="1.5" stroke-linejoin="round"/><path d="M288.00 200.00 L281.50 203.00 L281.50 197.00 Z" fill="#1F5C99"/>
+<text x="231.987" y="195.5" font-size="9" fill="#1F5C99" text-anchor="start">2 requests</text>
+<path d="M288.00 213.00 L228.50 213.00" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="1.5 2.5"/><path d="M222.00 213.00 L228.50 210.00 L228.50 216.00 Z" fill="#4D4D4D"/>
+<text x="231.736" y="224" font-size="9" fill="#1A1A1A" text-anchor="start">no report yet</text>
+<rect x="2" y="237" width="392" height="65" rx="3" fill="#EDF3F9" stroke="#1F5C99" stroke-width="1"/>
+<text x="10" y="251" font-size="9.5" font-weight="bold" fill="#1F5C99">What Provider A can tell the owner</text>
+<text x="10" y="266" font-size="9" fill="#1A1A1A">Shared copy at Provider B</text>
+<circle cx="156" cy="262.8" r="3.4" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="1"/>
+<text x="166" y="266" font-size="9" fill="#1A1A1A">Access ended and was confirmed</text>
+<text x="10" y="280" font-size="9" fill="#1A1A1A">Derived summary at Provider B</text>
+<circle cx="156" cy="276.8" r="3.4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1"/>
+<path d="M156 273.4 A3.4 3.4 0 0 0 156 280.2 Z" fill="#1A1A1A"/>
+<text x="166" y="280" font-size="9" fill="#1A1A1A">Notice received, enforcement unconfirmed</text>
+<text x="10" y="294" font-size="9" fill="#1A1A1A">Backup at another provider</text>
+<circle cx="156" cy="290.8" r="3.4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1"/>
+<text x="166" y="294" font-size="9" fill="#1A1A1A">Status unknown</text>
+<text x="2" y="322" font-size="10" font-weight="bold" fill="#1A1A1A">c</text>
+<text x="14" y="322" font-size="9.5" font-weight="bold" fill="#1A1A1A">The owner moves the entity from Provider A to Provider B</text>
+<rect x="2" y="330" width="80" height="43" rx="3" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="1"/>
+<text x="27.219" y="355" font-size="9.5" font-weight="bold" fill="#1A1A1A" text-anchor="start">Owner</text>
+<path d="M82.00 351.50 L127.50 351.50" fill="none" stroke="#1F5C99" stroke-width="1.5" stroke-linejoin="round"/><path d="M134.00 351.50 L127.50 354.50 L127.50 348.50 Z" fill="#1F5C99"/>
+<text x="93.746" y="346.5" font-size="9" fill="#1F5C99" text-anchor="start">directs</text>
+<rect x="134" y="330" width="88" height="43" rx="3" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="1" stroke-dasharray="4 2.5"/>
+<text x="154.155" y="348" font-size="9.5" font-weight="bold" fill="#1A1A1A" text-anchor="start">Provider A</text>
+<text x="143.727" y="361" font-size="9" fill="#1A1A1A" text-anchor="start">no longer holds it</text>
+<path d="M222.00 351.50 L281.50 351.50" fill="none" stroke="#1F5C99" stroke-width="1.5" stroke-linejoin="round"/><path d="M288.00 351.50 L281.50 354.50 L281.50 348.50 Z" fill="#1F5C99"/>
+<text x="227.740" y="346.5" font-size="9" fill="#1F5C99" text-anchor="start">moves entity</text>
+<rect x="288" y="330" width="106" height="43" rx="3" fill="#EDF3F9" stroke="#1F5C99" stroke-width="1"/>
+<text x="316.978" y="343.5" font-size="9.5" font-weight="bold" fill="#1A1A1A" text-anchor="start">Provider B</text>
+<text x="322.736" y="355.5" font-size="9" fill="#1A1A1A" text-anchor="start">holds the</text>
+<text x="307.234" y="366" font-size="9" fill="#1A1A1A" text-anchor="start">transferred entity</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjNzVjNTdhNi1iZTFjLTRkZjUtYTJiMy1hNTQ4NWZiNzQxMjMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNf1r14dhq8h1C6fPGOqA9gAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiMGVmMzkwYy05MzI0LTRhM2UtYjdkYy01NzE0YjllYWVhMWFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoOnilN5QMejbKDPsacboXCwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggm2lILp24+i6Ry9k+7sXyI5o4KUNFZyt0YY9impGf7ZCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLNzitdoI/1BRsD7rPAvjhIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEj9lghL69AkPJ9PDpzpVlPWCX2NYEvV8T/OZv3K+ty+ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSkYZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmM3NWM1N2E2LWJlMWMtNGRmNS1hMmIzLWE1NDg1ZmI3NDEyMy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjEyY2U5MTE4LTA3YjgtNGVhYi04ZDVjLTA3ZGExY2NhMjQ0MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCbaUgunbj6LpHL2T7uxfIjmjgpQ0VnK3Rhj2KakZ/tkKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggE+MP7wCpwOUhBE19O9qAT8LTo8wgrRIXp9HJN1C96YyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg/SulALUtmEy+n/a3qeZk2t4g6warscxZ1oWa7LoAkjh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJivdJ3Oe+t3a2pnSUGccper25eKKcznUZzHrAO7OOEccyFhx8ILc7euY4RTghKYUILyfqboGZYoDKeQ3pRHC6Q=</c2pa:manifest></metadata></svg>
