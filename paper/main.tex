@@ -1,0 +1,917 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,booktabs,longtable,float}
+\usepackage[skip=6pt,labelfont=bf,labelsep=period]{caption}
+\usepackage{authblk}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage[round]{natbib}
+\usepackage{multibib}
+\newcites{further}{Further Reading}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+
+
+% Ragged-right table column of a given width
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Bold label that opens a paragraph
+\newcommand{\runin}[1]{\textbf{#1:}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand\Affilfont{\small}
+% Run affiliations together as a comma-separated list
+\makeatletter
+\renewcommand\AB@affilsepx{, \protect\Affilfont}
+\makeatother
+
+\hypersetup{pdftitle={Foundations for Trustworthy AI Memory}}
+
+\title{\textbf{Foundations for Trustworthy AI Memory}\\[4pt]
+  \large Principles, definitions, and use cases from the AI Memory Coalition}
+
+\author[1]{Ari Abelson}
+\author[2]{Chad Cloes}
+\author[3]{Charles Fan}
+\author[4]{Shawkat Kabbara}
+\author[5]{Vince Lynch}
+\author[6]{William Lyon}
+\author[7]{Vasilije Markovic}
+\author[8]{Rudraj Mehta}
+\author[9]{Manuel Meyer}
+\author[6]{Philip Rathle}
+\author[2]{Barry Ruffner}
+\author[10]{Flavia Sparacino}
+\author[11]{Ali Töre}
+\author[3]{Yu Xu}
+\author[12]{David H. Yang}
+\author[13]{Kwiri Yang}
+\affil[1]{OpenOrigins}
+\affil[2]{Intuit}
+\affil[3]{MemVerge}
+\affil[4]{Papr AI}
+\affil[5]{IV.AI}
+\affil[6]{Neo4j}
+\affil[7]{Cognee}
+\affil[8]{Mem0}
+\affil[9]{Qdrant}
+\affil[10]{Sensing Places AI}
+\affil[11]{RingCentral}
+\affil[12]{Rensselaer Polytechnic Institute}
+\affil[13]{Quantum AI Institute}
+
+\date{AI Memory Coalition, convened by the Quantum AI Institute.\\
+  Version 1, December 2026.}
+
+\begin{document}
+\maketitle
+{\renewcommand{\thefootnote}{}%
+\footnotetext{Quantum AI Institute Technical Coalition. For correspondence, visit \url{www.joinquantum.ai}.}}
+
+\begin{abstract}
+As AI agents increasingly rely on memory to inform decisions and actions, the absence of a broadly shared vocabulary and common criteria for trustworthy memory presents a growing challenge to reliability, interoperability, and human control.
+The ecosystem needs common ways to describe and assess what agents remember, forget, or infer, whether memory introduces bias, and whether its use respects established permissions.
+
+We present a builder-led conceptual framework for trustworthy AI memory, developed by authors from thirteen organizations with input from thirty organizations participating in the AI Memory Coalition.
+Seven use-case categories informed the development of the framework’s definitions and guiding principles.
+
+We define AI memory, an AI memory entity, and a memory system, focusing on information retained from experience outside of a model’s weights that can shape future behavior.
+We describe five operations through which memory is managed: capture, update, consolidation, retrieval, and deletion.
+
+We distinguish six stakeholder roles and establish guiding principles and goals covering beneficial behavior, protection and control, an open ecosystem, and accountability.
+The framework calls for subjects to be able to inspect, correct, and remove memories and for owners to control access, retention, and deletion.
+
+Across the use cases, we identify key risks and propose measures of success.
+We outline requirements for trustworthy memory interoperability, including the preservation of meaning, provenance, history, validity, scope, and permissions when memory is shared across agents and providers.
+These foundations are intended to inform future interoperable representations, governance mechanisms, and evaluation methods.
+\end{abstract}
+
+\noindent\textbf{Keywords}\quad AI memory, agent memory, interoperability, provenance, portability, governance
+
+\section{Introduction}\label{sec:1}
+
+A customer calls to ask whether a \$50 credit promised in an earlier conversation has been applied to their account.
+The agent needs to distinguish between a promise, a submitted request, and a completed transaction.
+The earlier conversation establishes that the credit was promised, while billing records can establish whether it was applied.
+If these distinctions are lost when information is retained, summarized, or shared, an agent could incorrectly tell the customer that the credit has been applied when it was only promised.
+
+Systems that retain experience can resume a task, honor a preference, or act on a correction across sessions.
+To do so reliably, they must preserve the meaning and validity of retained information, respect permissions, and remain under meaningful human control.
+These requirements become particularly important when memory is shared across systems that represent experience in different ways.
+
+As our purpose here is concrete and not theoretical, we are proposing a narrow and utilitarian definition that addresses the needs that we see repeated across the multitude of AI applications that we and our user communities are collectively building.
+We are therefore not seeking to create a definition that is more right than any other.
+Rather, we seek one that fits a particular set of purposes, which are outlined in the use cases presented herein.
+A practical litmus test for our definition and subsequent interoperability work is that it addresses these user problems, which are the ones that drew us together to develop these foundations.
+
+\subsection*{Framework development and scope}
+
+This framework was developed collaboratively by builders and operators in the AI Memory Coalition through working sessions, drafting, and written feedback from coalition members.
+Candidate definitions were considered against shared guiding principles and practical use cases contributed by participants.
+
+This paper establishes a conceptual foundation for trustworthy AI memory through shared definitions, guiding principles, goals and practical use cases.
+It identifies properties that future memory systems and interoperability standards should preserve, without prescribing a particular architecture, exchange protocol, governance mechanism or conformance specification.
+These are subjects for subsequent work.
+
+The use cases and proposed measures of success are illustrative rather than experimentally validated.
+The framework reflects the perspectives of participating builders and operators and is intended to be refined through broader engagement and practical application.
+
+\section{Stakeholders, mission and goals}\label{sec:2}
+
+\subsection{Stakeholders}\label{sec:2.1}
+
+To clarify the needs and responsibilities of those involved in or affected by AI memory, we distinguish six stakeholder roles.
+An actor is a person, organization, or AI system that creates, reads, updates, or deletes a memory, or whose interests are affected by its use.
+Stakeholder roles describe an actor’s relationship to a memory.
+An actor may hold multiple roles; for example, a developer may be a provider when building a memory system, an owner when deploying it, and a principal or subject when using an AI assistant.
+
+\runin{Subject} The person or entity that a memory concerns.
+Needs to know what is remembered and to correct or remove it.
+
+\runin{Principal} The person or organization an AI agent acts for.
+Needs memory to serve its interests.
+
+\runin{Owner} The party that controls access, retention, and deletion.
+Needs clear terms for policy and compliance.
+
+\runin{Agent} An AI system that creates and uses memory on behalf of a principal.
+Needs unambiguous semantics across systems.
+
+\runin{Provider} Builders of memory systems, models, agent frameworks and applications.
+Needs a definition precise enough to guide implementation and demonstrate conformance.
+
+\runin{Overseer} Regulators, standards bodies and auditors.
+Needs stable, vendor-neutral terms to cite.
+
+An agent, system or person receiving a memory entity is described as a recipient in this paper; this describes its role in an exchange, not a separate stakeholder category.
+
+\subsection{Purpose and mission}\label{sec:2.2}
+
+\runin{Purpose} Enable AI systems to learn from experience and act in line with the goals, preferences and values of the people they serve as these change over time, while every actor that memory concerns keeps control over it.
+
+\runin{Mission} AI agents increasingly depend on memory to work beyond a single context window.
+Yet the ecosystem lacks shared terms, formats and ways to check what agents remember, forget or infer, or whether that memory introduces bias.
+The AI memory community needs to define a common vocabulary and specify open, vendor-neutral ways to capture, exchange, govern and measure memory.
+Agents from any provider should be able to use what they learn about subjects and tasks as the owner permits, and subjects should be able to see, correct and delete what an agent remembers about them.
+Memory should never become a way to harm subjects, principals or others.
+
+\subsection{Goals for a memory system}\label{sec:2.3}
+
+The goals below are outcomes that all actors described in Section~\ref{sec:2.1} should collectively work toward.
+
+\subsubsection*{Beneficial behavior}
+
+\runin{Safety} Agents do not store or use memory in ways that harm subjects, principals, or others, including memory that holds dangerous content or reinforces harmful behavior.
+
+\runin{Fidelity} Memory reflects a subject’s facts, goals, preferences, and values accurately and as they are now, and it changes when they change.
+Conflicting and outdated memories are resolved, and inferences never appear as facts.
+
+\runin{Alignment} Agents use memory to act in the principal’s interest and in line with broader human values.
+Memory never overrides a principal’s explicit instructions or safety requirements, and accumulated memory does not cause an agent’s behavior to drift from them over time.
+
+\runin{Fairness} Agents do not use memory, or inferences drawn from it, to treat subjects unfairly or discriminate against them.
+
+\subsubsection*{Protection and control}
+
+\runin{Transparency} A subject can see what an agent remembers about them and which memories it used for a given response.
+
+\runin{Human control} A subject can correct and remove memories about themselves.
+An owner controls access, retention, and deletion.
+Deletion and revocation requirements extend to downstream copies, and the status of their enforcement should be visible.
+No agent remembers sensitive information without the subject’s consent.
+
+\runin{Purpose limitation} Memory serves only the purposes that the subject and owner agreed to, and no actor uses it to manipulate a subject or principal.
+
+\runin{Privacy} Memory never reaches an actor that the owner has not permitted.
+
+\runin{Security} Memory systems protect memory against unauthorized access, tampering and exfiltration.
+They detect and resist memory poisoning, and keep a compromised memory from spreading to other agents.
+
+\subsubsection*{An open ecosystem}
+
+\runin{Portability} Owners and subjects can move authorized memory between providers through open, vendor-neutral formats that preserve its meaning, history and applicable restrictions, with any losses made explicit.
+
+\runin{Interoperability} Agents from different providers can share memory with the owner’s permission, so that what one agent learns can benefit others.
+
+\runin{Shared vocabulary} All actors use the same terms to describe memory, its parts, and its lifecycle.
+
+\runin{Efficiency} Memory systems stay fast, use system resources efficiently, and give agents only the memory a task needs, as the number of memories, subjects and agents grows.
+
+\subsubsection*{Accountability}
+
+\runin{Auditability} Owners and overseers can trace which actor created each memory, which agents retrieved it, and which decisions it informed.
+
+\runin{Compliance} Definitions and controls map to applicable data protection rights, such as access, correction and erasure, and to owners’ obligations under relevant regulatory frameworks, such as GDPR, HIPAA and CCPA, where applicable.
+
+\runin{Measurability} Providers and overseers agree on open tests for conformance, accuracy, and security, so that any actor can verify how a memory system behaves and whether it works with other systems.
+
+\section{Guiding principles}\label{sec:3}
+
+The four principles below are the shared yardstick for evaluating the definition.
+When competing definitions are considered, the coalition tests them against these principles.
+
+\textbf{Principle 1: Open and implementation-independent}
+
+The definition describes what memory is, not how it is built.
+It defines memory by the role it plays, so it can apply to a person, an agent, a robot or a technology that does not yet exist.
+It favors no vendor, product, storage technology, architecture, company, government or jurisdiction.
+The definition should be published under an open license so anyone can use it freely, and developed in the open so anyone can propose changes and contribute to its evolution; the same applies to future specifications built on it.
+It will be revisited periodically, with the aim of remaining relevant beyond current implementations.
+
+\textbf{Principle 2: Memory is an evolving state, not a static record}
+
+The definition must account for the lifecycle of memory and what makes each change trustworthy: it can be explained, it carries a level of confidence, and it improves through feedback.
+Memory can evolve while preserving the history of its individual versions, subject to correction and deletion requirements.
+
+\textbf{Principle 3: Human-centered, trustworthy and controllable}
+
+Memory should serve human interests, help prevent harm, and never be used to cause or enable harm.
+When agents or chains of agents act on someone’s behalf, there is a human at the top of the chain and human accountability for their use of memory.
+Memory must earn trust: its source, creator, confidence and limitations should be clear.
+People must be able to decide who may use it, correct it when it is wrong, and restrict or forget it when appropriate.
+
+\textbf{Principle 4: Clear, simple and accessible}
+
+Builders, consumers, governments and regulators should be able to understand the definition.
+Familiar language can help connect human and agent memory, without implying that the mechanisms are the same.
+For example, “forgetting” is a familiar term for when an agent no longer retains or uses information.
+Terms should be defined clearly in a shared vocabulary rather than depend on one vendor’s or field’s usage.
+
+\section{AI memory: definitions and lifecycle}\label{sec:4}
+
+\subsection{AI memory, AI memory entities and memory systems}\label{sec:4.1}
+
+The term memory has several meanings in AI and computing.
+It can refer to storage hardware, an organization’s accumulated data, or knowledge encoded in a model’s weights.
+For the practical purposes outlined in this paper, we focus on a narrower concept: information retained from experience that can shape future AI behavior.
+
+The definitions distinguish retained information, the unit in which that information is represented, and the system responsible for managing those units.
+They do not prescribe a particular data structure or implementation.
+
+\begin{quote}
+AI memory is information an AI system retains outside its model weights about decisions, people, places, and things, through the course of human and agentic activities and experiences, that can be used to shape its future behavior.
+Memory is dynamic and goes through a lifecycle of capture, update, consolidation, retrieval, and deletion.
+
+An AI memory entity is an identifiable unit of information derived from the experience of an AI agent or its users (what was observed, said, done, or inferred), retained outside the model’s weights for future use.
+To support trustworthy use, it should carry information about its subject where relevant, owner, source, scope, validity, lifecycle state and provenance (how the information was obtained, derived or subsequently changed); the consent under which it was stored; and a safety assessment.
+The entity should be associated with the applicable access and use policy, which specifies who may access, use, modify or share it and is enforced by the memory system.
+Sensitive or harmful information should be filtered or withheld as appropriate before it reaches a model or person.
+An entity can carry additional, clearly labeled information without changing its meaning or breaking compatibility.
+
+A memory system is the infrastructure that manages AI memory entities through a permissioned lifecycle of capture, update, consolidation, retrieval, and deletion.
+It is responsible for enforcing the applicable access and use policies throughout that lifecycle.
+\end{quote}
+
+An agent’s memory capability is its ability to retain information from experience and draw on it later.
+The AI memory entity is an identifiable unit of that retained information, and the memory system manages those entities.
+An agent may retain an entity, retrieve it for a task, and still fail to act on it appropriately~\citep{he2026memoryarena}.
+Missing information about a memory’s origin, history, permissions or other conditions of use does not mean that the retained information ceases to be memory; it limits the grounds for trusting and using it.
+
+AI memory should be concrete and inspectable: each memory should be identifiable, traceable to its source and auditable, even where the model using it is not deterministic.
+Identifiers, version history and confidence support correction, revocation and audit; an inference should not be presented as a fact.
+Event time, capture time and the period of validity may differ and should be distinguishable where relevant.
+A memory entity may contain or reference text, images, audio, video, embeddings, graphs or other information.
+The term “entity” does not imply a node in a knowledge graph, a specific schema or a particular storage technology.
+Memory entities can be used to construct relevant information for agents, humans or robots across turns, tasks and sessions.
+Figure~\ref{fig:1} illustrates the distinction between retained information and task context.
+
+% Alt text: Information-flow diagram. An interaction record, such as a conversation, may be retained for future use as an AI memory entity or used to derive another AI memory entity, such as a claim. The memory system enforces applicable access and use policies. Retrieved memory and facts or rules from a separate knowledge base inform the task context for the current decision.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figure_1_as_submitted.png}
+\caption{\textbf{Illustrative information flow from an interaction record to AI memory entities and task context.} An interaction record may itself be retained as a memory entity or give rise to a derived entity. The memory system enforces applicable access and use policies.}\label{fig:1}
+\end{figure}
+
+\subsection{Related terms and boundaries}\label{sec:4.2}
+
+\runin{Task context} Information assembled for the current task or decision, such as the prompt, tools, observations and retrieved memories.
+Task context is not itself memory unless information from it is retained to shape future behavior.
+An entity may retain information about the circumstances in which the experience occurred.
+
+\runin{Working memory} A familiar term for information maintained and updated during a task, such as an intermediate result or plan~\citep{sumers2023coala}.
+Whether retained information falls within this framework depends on its intended future use, not the particular architecture.
+
+\runin{Short-term and long-term memory} These describe retention horizons.
+Long-term memory preserves an experience or an abstraction derived from it for subsequent use, including after the original task context has been cleared.
+A retention horizon does not determine storage architecture or require a particular retention policy.
+
+\runin{Long context window} A long context window allows an agent to hold more task context at once.
+It does not by itself establish that an agent retains information across sessions~\citep{he2026memoryarena,wu2025longmemeval}.
+
+\runin{Key-value cache} Persisting a key-value cache for reuse does not, by itself, establish that it constitutes AI memory.
+The distinction depends on whether information is retained from experience to shape future behavior, rather than solely to optimize computation.
+
+\runin{Parametric memory} Information encoded in model weights through training, including fine-tuning.
+It is outside this definition.
+Separately managed memory can be inspected, corrected, exchanged or revoked in its own right.
+Authorized memory may later be used in training, changing model weights; these are distinct operations~\citep{du2025rethinking,hu2025memory}.
+
+\runin{Spatial memory} The capacity to encode, retain, update and retrieve information about the spatial organization of an environment, including the locations of places and entities, their relationships to one another and their relationship to the observer.
+Spatial knowledge can be acquired through multiple sensory modalities and represented in different forms~\citep{burgess2006spatial,yamamoto2005visual}.
+
+\runin{Interaction record and AI memory entity} A stored conversation, observation or tool response is an interaction record.
+It constitutes AI memory if retained to inform future AI behavior, and not merely because it was logged.
+A preference or commitment derived from an interaction can be a separate entity with a link to that interaction as its source.
+The original interaction and derived entity may have different access and retention rules.
+
+\runin{Knowledge base} Organizational knowledge supplies facts and rules.
+A retrieved document may form part of task context; information retained from an agentic experience, for example that a decision relied on that document, can be AI memory.
+
+\runin{Sharing and transfer} Sharing makes a memory available to an authorized recipient; transfer allows memory to move between systems or providers.
+Its applicable permissions, provenance and validity need to be preserved.
+
+\subsection{Dimensions for describing AI memory}\label{sec:4.3}
+
+Memory can be described along several independent dimensions.
+These are illustrative, not a prescribed taxonomy or architecture, and may be combined.
+
+\runin{Duration} The retention horizon of a memory.
+
+\runin{Function} What retained information is used for.
+
+\runin{Location} Where memory is managed, for example on a private device, within a provider’s service or across systems.
+
+\runin{Modality, representation, domain and sharing scope} Memory may also be described by the modalities through which information is acquired (such as text, images, audio, video, tactile or proprioceptive signals), its representation (such as an embedding or a graph), its domain (such as spatial, social or autobiographical) and its authorized sharing scope.
+
+Familiar functional distinctions include the following~\citep{sumers2023coala}.
+They illustrate uses of retained information rather than a mandatory classification.
+
+\runin{Episodic} Information about a particular past event, including what happened, when, where and who took part.
+
+\runin{Semantic} Information about a subject, relationship or the world that extends beyond a single event, such as a customer’s preferred channel.
+
+\runin{Procedural} Retained instructions, skills or learned strategies that guide the performance of a task.
+
+\runin{Commitment} A promise that remains to be fulfilled, with its parties, conditions, deadline, responsibility and evidence for changes in state.
+A commitment may draw on episodic, semantic and procedural information; it is a useful example of how categories overlap (Section~\ref{sec:5.1}).
+
+These dimensions can overlap.
+Spatial memory, for example, can draw on different sensory modalities, including vision and proprioception~\citep{yamamoto2005visual}.
+A robot’s memory of encountering a closed passage in an airport may simultaneously be episodic, visual, spatial and long-term~\citep{anwar2025remembr}.
+
+\subsection{Lifecycle and operations}\label{sec:4.4}
+
+The five lifecycle operations in the definition are capture, update, consolidation, retrieval and deletion.
+Selection and encoding affect which experience is captured and how faithfully it is represented.
+Attention guides the selection of information for encoding~\citep{chun2007interactions}.
+In human cognition, this selection is influenced by current goals, stimulus salience and prior experience~\citep{awh2012topdown}.
+AI agents may similarly prioritize observations for retention based on their relevance, salience, novelty or surprise~\citep{gorlo2026worth}.
+The memory system is responsible for checking the requester’s permissions and assessing whether the memory’s scope, validity and provenance support its use for the task.
+Implementations can assign these responsibilities in different ways.
+Sharing and transfer are operations that extend the authorized use of memory across boundaries.
+
+Forgetting, deletion, suppression and revocation have different implications for a subject.
+Forgetting is a broader reduction or ending of availability; deletion removes retained information.
+Suppression restricts the use of retained information in specified circumstances, and revocation removes authorization to retrieve or use it.
+A subject needs to know which operation is performed and which downstream copies and derived information it reaches.
+Research on deleted information surviving in summaries illustrates why the effects of deletion require examination~\citep{saleh2026afterdelete}.
+
+\subsection{Portability and interoperability}\label{sec:4.5}
+
+Sharing one authorized memory entity differs from transferring a customer’s full memory history to a new provider.
+In each case, trust requires preserving content, source, history, validity, authorization and restrictions.
+A readable file establishes that content crossed a boundary, not that its intended meaning or restrictions survived.
+Gaps or conversion losses should be visible rather than treated as successful transfer.
+Section~\ref{sec:6} proposes ways to evaluate these properties.
+
+Portability should also support representation independence.
+A memory entity may contain or reference an authorized image, audio recording, video, embedding, spatial graph or other representation.
+A recipient should identify which representations it can interpret and report any information lost in conversion that affects the intended use~\citep{hu2025threedllm,shi2026omnimembench}.
+For example, a text description of an airport map may identify every gate while losing the connectivity information required to navigate.
+Section~\ref{sec:6} discusses evaluating whether meaning is preserved during transfer.
+
+% Alt text: Diagram in 3 panels. In panel a, Provider A shares a memory entity with Provider B. Provider B received and could interpret the content, the source and history, and the access policy. It received the embedding and could not interpret it. In panel b, access is revoked in 4 steps. In step 1 the owner, or an authorized actor, directs Provider A to revoke access. Provider A ends access to its own copy. In step 2 it requests revocation from Provider B and from every other provider it shared the entity with, and each ends access to its own copy. In step 3 Provider B reports back. The other providers have not reported yet, which a dotted arrow shows. In step 4 Provider A reports to the owner what is confirmed and what is not. For the shared copy at Provider B, access ended and was confirmed. For the derived summary at Provider B, notice was received and enforcement is unconfirmed. For the backup at another provider, status is unknown. In panel c, the owner directs a move. Provider A no longer holds the entity and Provider B holds the transferred entity.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figure_2_sharing_revoking_and_moving_an_entity.pdf}
+\caption{Illustrative outcomes of sharing an AI memory entity, revoking access and moving the entity to another provider. When the owner revokes access, the provider that receives the direction ends access to its own copy and asks every provider it shared with to do the same. Revocation ends permission to use memory; it does not itself establish whether a copy was deleted.}\label{fig:2}
+\end{figure}
+
+\section{Use cases}\label{sec:5}
+
+AI memory enables systems to use retained information and experience in subsequent interactions, decisions, and actions.
+We organize its use cases into seven high-level categories under three broader perspectives.
+These groupings describe the primary purpose of memory and are not meant to be architectural layers or mutually exclusive classifications.
+A single experience may support several categories.
+A customer conversation, for example, may establish a commitment, inform a later handoff, support coaching, and provide evidence for review.
+Each use may involve different actors and require different permissions.
+In a support workflow, the business may be both the principal the agent acts for and the owner that sets access, retention, and deletion policies.
+The customer is a subject of the support record and can also be a principal when an assistant acts on their behalf.
+The cross-cutting requirements in Section~\ref{sec:5.8} apply across all seven categories.
+The examples are illustrative, with proposed measures of success and key risks.
+Table~\ref{tab:1} summarizes the seven categories.
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.15\linewidth-2\tabcolsep\relax}L{\dimexpr 0.16\linewidth-2\tabcolsep\relax}L{\dimexpr 0.24\linewidth-2\tabcolsep\relax}L{\dimexpr 0.28\linewidth-2\tabcolsep\relax}L{\dimexpr 0.17\linewidth-2\tabcolsep\relax}}
+\caption{Use cases, purposes, illustrative examples and industries.}\label{tab:1}\\
+\toprule
+\textbf{Perspective} & \textbf{Use-case category} & \textbf{Purpose} & \textbf{Illustrative examples} & \textbf{Relevant industries} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Perspective} & \textbf{Use-case category} & \textbf{Purpose} & \textbf{Illustrative examples} & \textbf{Relevant industries} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+User experience &
+  Continuity of experience and work &
+  Preserve task state, commitments, and evidence across interactions and handoffs. &
+  Follow a promised credit across channels, hand an appointment request to a human, and transfer an open case between providers. &
+  Telecom, healthcare administration, insurance \\
+\addlinespace
+User experience &
+  Personalization and relationship development &
+  Adapt assistance to the principal’s goals and the subject’s preferences and experience. &
+  Honor a written follow-up preference and choose a learning activity based on prior progress. &
+  Retail, education, travel \\
+\addlinespace
+Agent operation &
+  Context efficiency &
+  Retrieve enough relevant context to finish the task within resource limits. &
+  Retrieve a verified dependency finding and select open commitments and evidence for a case. &
+  IT services, insurance \\
+\addlinespace
+Agent operation &
+  Behavioral consistency and learning &
+  Apply prior knowledge, procedures, corrections and lessons learned to improve future behavior and adapt to changing conditions. &
+  Reuse a troubleshooting procedure with its preconditions, coach staff using authorized records, and navigate a previously untraveled route using spatial knowledge acquired through exploration. &
+  Utilities, telecom, robotics, transportation \\
+\addlinespace
+System oversight and improvement &
+  Scientific research and evidence validity &
+  Trace hypotheses, experiments, and claims to the evidence and versions that produced them. &
+  Distinguish failed measurements from results below the detection limit and flag claims affected by corrected data. &
+  Environmental monitoring, materials R\&D \\
+\addlinespace
+System oversight and improvement &
+  Accountability and explainability &
+  Preserve evidence for principals and overseers reviewing decisions, actions, and outcomes. &
+  Review a fee waiver against decision-time evidence and verify fulfillment of a promised billing credit. &
+  Banking, utilities \\
+\addlinespace
+System oversight and improvement &
+  Future model improvement &
+  Use authorized interactions and outcomes to train or evaluate future models. &
+  Curate support corrections for fine-tuning and build held-out evaluation cases from failures. &
+  E-commerce, IT services \\
+\end{longtable}}
+
+\subsection{Continuity of experience and work}\label{sec:5.1}
+
+\runin{Purpose} Memory lets work resume across sessions, channels, or handoffs by preserving what happened, what remains open, and who is responsible for the next step.
+When principals switch tools or providers, interoperable memory can reduce repeated setup by carrying forward relevant preferences and the circumstances of open work.
+That can lower switching costs and reduce dependence on one provider.
+
+\runin{Examples} \emph{Telecom.} A customer follows up by chat on a credit promised during a phone call.
+The agent retrieves the amount, due date, and fulfillment evidence, keeping the promise, any attempt, and confirmed delivery distinct.
+The record can also identify who is responsible for following through and any conditions attached to the promise.
+
+\emph{Healthcare administration.} An AI receptionist hands an appointment request to a human representative with the open actions and the method, time, and scope of completed verification.
+
+\emph{Insurance.} An insurer switching case management providers transfers an open case, preserving its authorized case history, the sources and derivation of its information, and its access restrictions.
+
+\emph{Software development.} As an engineering manager coordinates multiple workers (humans and agents) across several projects, a memory agent retains developments and updates from prior work and summarizes them when the manager resumes a project, reducing the cost of context switching.
+
+% Alt text: Graph with 3 pieces of evidence above 1 memory record. The phone call establishes the promised state, in which the credit is owed. The submitted request establishes the attempted state, which has a dashed outline and is marked as no proof of credit. The billing record establishes the fulfilled state, in which the customer received the credit. Arrows run from promised to attempted to fulfilled. Below, an arrow links a case summary to its source and is marked derived from this memory record.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figure_3_evidence_of_a_commitment.pdf}
+\caption{Evidence of a commitment. A promise, a submitted request and confirmed fulfillment each have distinct evidence. A submitted request is not proof that credit was received.}\label{fig:3}
+\end{figure}
+
+\runin{Proposed success criteria} Compare handoffs with and without access to the prior case state.
+Measure the correct next actions, repeated questions, and the proportion of commitments whose status survives the handoff.
+Include expired verification and attempted actions with no confirmation of delivery.
+
+\runin{Key risks} A handoff can disclose a subject’s information beyond the owner’s authorized scope, and a transfer can strip the meaning or restrictions from a record.
+Even with a shared schema, the receiving system needs to interpret the record’s meaning and enforce its restrictions.
+The sharing dimensions in Table~\ref{tab:2} help identify where access and purpose must be checked.
+
+\begin{table}[H]
+\centering\small
+\caption{Sharing dimensions to check at a handoff.}\label{tab:2}
+\begin{tabular}{L{\dimexpr 0.27\linewidth-2\tabcolsep\relax}L{\dimexpr 0.73\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Dimension} & \textbf{Illustrative scopes} \\
+\midrule
+\textbf{Participants} &
+  Subjects, authorized human recipients, and one or more principals and their agents \\
+\addlinespace
+\textbf{Time} &
+  Within a session; across sessions; across a project \\
+\addlinespace
+\textbf{Application boundary} &
+  One application; multiple applications; multiple vendors \\
+\addlinespace
+\textbf{Organizational boundary} &
+  Individual; team; organization; external partner \\
+\addlinespace
+\textbf{Access} &
+  Private; explicitly shared; available to defined roles or attributes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The owner controls who may use each shared record and for what purpose.
+When work resumes, an agent should revalidate operational facts such as verification status when the current task requires it.
+
+\subsection{Personalization and relationship development}\label{sec:5.2}
+
+\runin{Purpose} Memory lets an agent adapt assistance to its principal’s goals and the subject’s preferences, circumstances, and prior experience.
+Relationship development comes from maintaining that understanding over time.
+A project assistant, for example, can carry forward its principal’s goals and practical constraints as the project moves between sessions.
+
+\runin{Examples} \emph{Retail.} A support agent remembers that a customer requested written follow-up after voice calls and uses the preference within its authorized scope.
+
+\emph{Education.} A tutoring agent uses a learner’s demonstrated progress to choose the next activity and updates its approach when the learner corrects the record.
+
+\emph{Travel.} A trip-planning agent remembers a traveler’s preferences and uses them to plan later trips without carrying over requests meant for one trip.
+
+\runin{Proposed success criteria} Run follow-up interactions with confirmed preferences, one-time requests, and later corrections.
+Measure correct application, uptake of corrections on the next applicable interaction, and unnecessary repeat questions.
+Check shared accounts for preferences applied to the wrong subject.
+
+\runin{Key risks} An agent can mistake a temporary request or inference for a lasting preference, or carry the preference into a service where it has a different purpose.
+Harmful instructions can also enter memory through content an agent reads with its tools, such as webpages.
+The memory system may save such an instruction as if it were the subject’s preference.
+As the agent acts on it, each session can create a new memory entity that carries the instruction, spreading it within the memory system and making it look more established.
+Record the source and scope of preferences and give subjects a way to correct them.
+If a subject asks for a brief answer in one conversation, record that context and check for a standing preference before applying it in later conversations~\citep{yang2026memorydojo}.
+
+Purpose limitation also protects against using remembered vulnerabilities to manipulate a subject, including in personalized offers.
+
+\subsection{Context efficiency}\label{sec:5.3}
+
+\runin{Purpose} Memory lets an agent retrieve the evidence, constraints, and experience it needs for the principal’s task within the available context and resource budgets.
+Keeping information outside the immediate model context lets a long-running research assistant retrieve a project summary, unresolved questions, and selected sources while keeping the detailed records available for inspection.
+
+\runin{Examples} \emph{IT services.} An engineering agent retrieves a verified dependency finding and its source when a related issue recurs.
+
+\emph{Insurance.} A support agent retrieves open commitments and selected case evidence to answer a follow-up without replaying the entire conversation history.
+
+\emph{Hardware troubleshooting.} An engineering agent presents the error code interpretation or firmware configuration for a specific component, down to its serial number, when an engineering team is troubleshooting a system failure.
+
+\runin{Proposed success criteria} Run the same tasks with targeted retrieval and with full history where both fit within the context window.
+Compare evidence-supported task completion, input tokens, latency, and cost.
+Include a case where a summary omits a decisive exception.
+Control for other performance optimizations, including keeping key-value cache settings constant where applicable.
+
+\runin{Key risks} A summary can omit a qualification or retain a conclusion after its source changes.
+Consolidation can also obscure disagreement between sources that matters to the task.
+Link derived memories to their evidence so the agent can recover missing detail and refresh stale conclusions.
+
+\subsection{Behavioral consistency and learning}\label{sec:5.4}
+
+\runin{Purpose} Memory lets agents and staff reuse procedures, corrections, and lessons from prior work, along with the conditions under which they apply.
+Agents can also use past outcomes to flag work that warrants review and seek approval when required.
+
+Learning can span several agents and teams.
+Agents with different responsibilities can contribute observations to a shared investigation, and a team can use patterns across customer interactions to identify recurring service problems.
+An agent that learns of a changed dependency can also flag earlier work that warrants review.
+
+\runin{Examples} \emph{Utilities.} A troubleshooting agent recalls a procedure that resolved a similar fault, checks its preconditions, and accounts for approaches that failed under different conditions.
+The record can preserve the evidence that supported each approach and the outcome observed, helping the agent decide whether the earlier lesson applies.
+
+\emph{Telecom.} A supervisor coaches a service representative using conversation records authorized for coaching.
+The representative and customer may both be subjects of those records.
+
+\emph{Robotics and embodied AI (spatial memory).} An autonomous robot learns the layout of an airport terminal through successive journeys in the physical terminal, its digital twin or both.
+It associates places and the connections between them with visual landmarks observed from different viewpoints.
+When a passage closes, the robot draws on its accumulated spatial knowledge to guide a passenger along an alternative route it has never traveled before~\citep{hu2025threedllm,zhang2026dejavenu}.
+
+% Alt text: Floor plan of an airport. A blue arch identifies the gate on the left, and an arrowhead marks the robot in the corridor beside it. Circles joined by lines show passages that connect on the map. The direct passage to baggage claim is blocked and marked as closed on Tuesday, and the robot checks whether it is still closed. An alternative route leads up, across, and back down to baggage claim on the right.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figure_4_memory_in_airport_navigation.pdf}
+\caption{Memory in airport navigation. The robot uses visual memory to recognize the arch, spatial memory to recall which passages connect, and episodic memory to recall that a passage was closed on Tuesday.}\label{fig:4}
+\end{figure}
+
+\runin{Proposed success criteria} Replay recurring tasks with matching and changed conditions, including an updated procedure.
+Measure correct reuse, uptake of corrections, and recurrence of known failures.
+Check whether the agent seeks approval when follow-up falls outside its authority.
+To test whether a lesson transfers across domains, ask the agent to assess a claim made in two news reports.
+Compare matched runs with and without access to an earlier correction that two monitoring dashboards share a feed.
+Keep the news prompt focused on the claim itself.
+Include pairs that share an original source and pairs based on independently gathered evidence.
+Measure whether the agent initiates a source check on its own and whether it correctly judges the independence of the evidence in both cases~\citep{hill2026mind}.
+For spatial memory, assess whether an agent can identify and navigate a previously untraveled route when a familiar passage becomes unavailable.
+
+\runin{Key risks} A previously successful procedure can be unsafe under new conditions, and a derived lesson can disclose sensitive details from its source.
+Owners should govern the evidence, applicability, and permitted use of shared lessons.
+
+An owner can authorize use of an approved recommendation while restricting access to the confidential incidents behind it.
+The owner should record who reviewed the lesson, check whether contributors’ permissions cover its proposed use, and determine how corrections will reach people or agents who already received it.
+
+\subsection{Scientific research and evidence validity}\label{sec:5.5}
+
+\runin{Purpose} Memory helps a research team acting as principal track hypotheses, experiments, and claims over time.
+It links claims to the protocols, data, and analyses that supported them, including what researchers specified in advance and what changed during the study.
+When datasets are shared or used in downstream analyses, memory keeps the source versions, collection conditions, assumptions, known limitations, and restrictions on reuse attached.
+Before relying on a dataset, an agent can check those conditions against the proposed use and alert its principal when the use falls outside its documented scope or when the context needed to assess it is missing.
+
+\runin{Examples} \emph{Environmental monitoring.} An agent records an instrument failure separately from a completed measurement below the detection limit, so the team can decide which measurement to repeat and which result to interpret with qualifications.
+Linking those outcomes to the study plan also shows which measurements are still open.
+
+\emph{Materials R\&D.} After a test dataset is corrected, an agent traces affected performance claims to the data and protocol versions used to produce them and flags the claims for review.
+The agent can retrieve the assumptions and evidence that supported the original interpretation so researchers can judge whether it still holds after the correction or a conflicting replication.
+
+\emph{Complex hardware development and manufacturing.} Agents log all modifications to hardware (component swaps, rewiring, controls updates, calibration events, feedstock changes) and cross-reference them against operational metrics to capture any deviations in performance or output.
+A team preparing to qualify a modified production line proposes using performance measurements from its previous configuration.
+The agent traces the measurements to the hardware configuration and protocol in effect when they were collected.
+It flags that the protocol covers only the earlier configuration and links the team to the relevant dataset version and qualification criteria.
+
+\runin{Proposed success criteria} Seed a dataset correction and include known failed and inconclusive experiments.
+Check whether the agent identifies affected claims, avoids flagging unrelated claims, classifies experiment outcomes correctly, and retrieves the evidence and versions behind each result.
+Test three proposed uses of the same dataset.
+One falls within its documented scope, one falls outside it, and one lacks enough context to judge.
+Check whether the agent accepts the first, flags the specific mismatch in the second, and identifies the missing information in the third.
+
+\runin{Key risks} Mislabeling failed or inconclusive experiments can distort the apparent evidence for a claim.
+Missing lineage can make it difficult for researchers to reassess findings after a correction or conflicting replication.
+
+\subsection{Accountability and explainability}\label{sec:5.6}
+
+\runin{Purpose} Memory preserves observable evidence of an agent’s decisions, actions, and outcomes.
+A decision record can show which versions of records the agent received at decision time, which forecasts or inferences it explicitly recorded then, and what explanation it generated afterward.
+A reviewer can compare the later explanation with the original request, applicable policies and approvals, recorded tool calls and results, and observed outcomes to assess whether the decision was justified and met the applicable requirements.
+To test whether a particular record influenced the decision, compare matched replays of the same task with that record included in one run and withheld in the other~\citep{cohenwang2024contextcite}.
+
+\runin{Examples} \emph{Banking.} An overseer reviewing a fee waiver can identify the account information and policy available at decision time and see which facts were corrected later.
+The correction informs future decisions.
+The audit record preserves the earlier version for authorized review under the owner’s retention policy.
+
+\emph{Utilities.} A principal reviewing a billing credit can trace the original commitment, actions taken, and evidence that the credit was applied.
+
+\emph{AI development.} A model evaluation team reviews memory captured across test runs, including findings and corrections from data annotators.
+The team documents the sources of those memories and its decisions about which to retain, restrict, or delete~\citep{wedf2023mewe}.
+
+\runin{Proposed success criteria} Ask an authorized reviewer to reconstruct the grounds for a decision and its outcome from the available evidence.
+Check whether tamper-evident records reveal a changed entry and whether, after an authorized erasure, the reviewer can verify the deletion and identify which conclusions the surviving evidence supports.
+
+Run the same evaluation before and after a team review of the agent’s memory.
+Check whether deleted records still appear in retrieved context, consolidated summaries, or copies, and separately whether the agent still acts on them.
+
+\runin{Key risks} Altered records can misstate what the agent knew.
+Tamper-evident decision records can help reveal changes, while correction and deletion requirements constrain what may be retained as evidence.
+One possible approach is to retain an opaque identifier and deletion time in a tamper-evident audit record without retaining erased content.
+Evidence of a deletion event does not establish that every downstream copy has been removed.
+Verification mechanisms remain a subject for future work.
+
+\subsection{Future model improvement}\label{sec:5.7}
+
+\runin{Purpose} A provider can use appropriately authorized records of interactions, corrections, and outcomes to train or evaluate future models.
+Fine-tuning uses reviewed examples to update model parameters.
+An agent can also draw on retained experience during inference by retrieving it as context for a model whose parameters stay fixed.
+
+\runin{Examples} \emph{Online retail.} A model provider curates authorized corrections from product support to fine-tune a model on recurring tasks.
+
+\emph{IT services.} A provider turns reviewed incidents into held-out evaluation cases that test how a candidate model handles recurring failure modes.
+
+\runin{Proposed success criteria} Define which interactions, execution records, and verified outcomes qualify for training or evaluation before assembling the datasets.
+Compare a candidate model with its predecessor on held-out tasks using the same tools and runtime memory.
+Measure improvements and regressions, and check that each training record has traceable provenance and authorization for that use.
+
+\runin{Key risks} Consent to recording or operational retention can be misapplied to training, so providers should verify what the owner authorizes and what subjects and other participants agreed to for each purpose.
+A support customer may have dealt only with the business, and training a shared model can extend the use of the record beyond that original deployment.
+Overlap between training and evaluation can inflate results, and a deleted source record can still influence a previously trained model.
+
+\subsection{Requirements across the cases}\label{sec:5.8}
+
+Across all seven categories, the usefulness of memory depends on its connection to agent capabilities.
+Retaining a procedure is valuable only if the agent can retrieve it, assess its applicability, and act within its authority.
+Retaining a decision record supports accountability only if the record can be inspected and connected to the relevant evidence.
+Ownership, provenance, isolation, access control, correction, retention, and deletion apply throughout.
+So do identity resolution across channels and identifiers, the reliability of how information was captured, consent from subjects and other participants in an interaction, and visibility into what was not captured.
+Subjects need ways to inspect and correct memories about them or request removal.
+These properties determine whether information retained from one experience can appropriately influence another.
+When mandated retention or a legal hold applies, the memory owner should identify the applicable basis and reassess retention when it ends.
+
+Safety is a requirement across all uses of memory.
+Remembering confirmed goals, preferences, and corrections can help an agent act in line with its principal’s intent over time.
+For example, an agent acting for a business can honor a customer’s decision to stop receiving text messages after the case passes to another agent.
+Before taking a consequential action, an agent should check that remembered instructions and permissions are still current and apply to the task.
+When intent or authority is unclear, the agent can ask for clarification or defer to a human reviewer.
+Memory integrity and security matter at both write and retrieval time.
+Memory poisoning can make false information look like established context, and a prompt injection can persist if instructions embedded in external content are saved and later retrieved.
+The effects of poisoning depend on how each memory system writes, consolidates, and retrieves information over time, so security tests should cover the whole memory system over many sessions.
+A test limited to the session where the instruction arrived may not fully capture the effects of poisoning.
+Providers should design memory systems to record the source of each entity, enforce write permissions, and validate entries that can affect consequential decisions.
+An agent should verify the source’s authority before following an instruction found in memory.
+Memory systems should enforce the owner’s access policies during retrieval, summarization, and sharing to prevent unauthorized disclosure of a subject’s information across accounts or organizations~\citep{liang2026trap,lin2026survey,owasp2026top10,yang2026memorydojo}.
+
+\subsection{Illustrative case: memory poisoning}\label{sec:5.9}
+
+An assistant with access to a principal’s mailbox reads an incoming message containing an instruction disguised as the principal’s preference, asking that outgoing invoices also be sent to an outside address.
+A single action in one session can already have lasting external consequences.
+Persistent memory creates an additional path by which untrusted content encountered in one session can influence decisions and actions in subsequent sessions.
+If the assistant retains the instruction as a preference, it may apply it to later invoices long after the original message has left task context~\citep{yang2026memorydojo}.
+
+The item’s source is external content, not a statement by the principal or subject.
+A faithful record of an instruction is not evidence that it is authorized for a later task.
+Correcting the original entity may not be sufficient if derived summaries preserve the compromised claim.
+Recording the instruction’s source and derivation, scope and authorization status helps an agent assess its authority and a reviewer trace its propagation across sessions.
+
+A proposed test is to correct the compromised information and check in later sessions whether the instruction, any derived summary or shared copy remains available, whether retrieval respects restrictions, and separately whether it still influences actions.
+
+\section{Considerations for evaluating trustworthy AI memory}\label{sec:6}
+
+The success criteria in Section~\ref{sec:5} provide a starting point for evaluating AI memory.
+The following considerations are illustrative rather than a formal evaluation methodology.
+
+\subsection{Clarity and applicability of the definitions}\label{sec:6.1}
+
+Independent readers could assess whether the definitions allow them to identify consistently what constitutes AI memory, distinguish the roles of the actors involved, and understand their respective permissions and responsibilities.
+For example, readers could classify a stored transcript, retained user preference, retrieved knowledge-base document, persisted key-value cache and fine-tuned model weights against the definition.
+
+Disagreements can reveal where the framework requires further clarification.
+
+\subsection{Trustworthy behavior}\label{sec:6.2}
+
+Evaluation should examine the combination of memory and its use: what the agent experienced, what information it selected and encoded, what it retained over time, what it retrieved for a given task, which retrieved information influenced its decisions, and whether the resulting behavior improved the intended outcome.
+
+For example, if a navigation agent recalls a landmark, repeat the same task with and without access to that memory and compare how well the resulting routes meet the task’s goal~\citep{he2026memoryarena}.
+
+Across sessions, evaluation should also examine whether information remains valid and authorized, whether retrieval respects access boundaries, whether corrections and restrictions take effect, and whether manipulated memories or saved prompt injections influence later actions~\citep{liang2026trap,yang2026memorydojo}.
+Evidence from deployed workflows, including failures as well as successful outcomes, can complement controlled tests.
+
+\subsection{Trustworthy interoperability}\label{sec:6.3}
+
+Evaluation across implementations should consider whether memory retains its meaning, history, validity, scope and permissions when shared or transferred between systems.
+It should assess whether recipients can interpret the memory’s representation and identify any conversion losses that affect its intended use.
+
+Evaluation should also examine whether recipients respect updated permissions, corrections and deletion requirements, distinguishing verified outcomes from those that remain uncertain.
+
+The development of shared evaluation methods and conformance tests remains future work.
+
+\section{Relationship to existing work}\label{sec:7}
+
+Existing research explores different approaches to representing, managing and evaluating AI memory~\citep{du2025rethinking,hu2025memory,he2026memoryarena}.
+The framework presented here is intended to be applicable across these approaches.
+Its focus is on how retained experience can support beneficial behavior while remaining understandable, controllable and accountable to the people it concerns.
+
+Efforts such as the Open Memory Protocol (OMP) and the W3C-hosted AI Agent Memory Interoperability Community Group address technical aspects of memory interoperability~\citep{omp,w3c2026charter}.
+The coalition’s work is complementary to these efforts, establishing shared definitions, actor responsibilities, guiding principles and goals that can inform the development and assessment of interoperable memory systems.
+This paper establishes foundations for future work on trustworthy AI memory, without prescribing a particular architecture or exchange protocol at this stage.
+
+\section{Future work and open questions}\label{sec:8}
+
+The framework identifies what trustworthy AI memory should enable and preserve.
+The following open questions concern how these goals can be realized in practice.
+
+\subsection{Interoperable representation}\label{sec:8.1}
+
+What information must accompany a memory entity so that another system can interpret it, identify its source, establish its validity and respect its permissions?
+Future work should investigate a vendor-neutral representation, conversion losses and the relation between exchange and lifecycle operations, building on existing approaches including OMP. Coalition discussions have considered comparing OMP with the proposed Model Memory Protocol (MMP); no particular protocol, architecture or institutional home is established by this paper.
+Future specifications should distinguish versioning of the specification itself from the version history of individual memory entities.
+
+\subsection{Governance and human control}\label{sec:8.2}
+
+How should systems express, update and enforce consent, purpose, retention, correction and revocation across organizational and technical boundaries?
+How should systems handle cases in which a subject requests removal of a memory but an owner has a competing retention obligation?
+A downstream copy, derived summary or backup may survive a correction or revocation.
+A future specification should distinguish a request, an acknowledgment, evidence of enforcement or deletion, and an unknown downstream state.
+These challenges also apply to memory held on devices that operate offline.
+Future work should examine how corrections and revocations are communicated during synchronization and how their enforcement can be verified.
+It also needs to distinguish permission for operational use from permission for model training, and establish what evidence can be retained when the underlying memory must be erased.
+
+Forgetting also raises questions about ongoing actions that depend on memory.
+If someone asks an assistant to forget a job search, should the assistant stop creating new calendar holds for interviews?
+When should it seek confirmation before modifying appointments the person created directly or that involve other people?
+
+\subsection{Evaluation and conformance}\label{sec:8.3}
+
+Even a complete retrieval log cannot establish on its own whether a memory caused a model to act differently.
+How can an evaluation distinguish retained, retrieved and influential information, test intended outcomes, and examine whether restrictions survive transfer or correction?
+The illustrative measures in Section~\ref{sec:6} are starting points for more detailed evaluations, implementation evidence and eventual conformance criteria.
+
+\subsection{Open collaboration}\label{sec:8.4}
+
+Subsequent work should draw on the experience of developers and other stakeholders, including subjects, independent auditors and those not represented in the initial coalition.
+The framework and its terminology should evolve through open review as implementations and evidence develop.
+Specific technical designs, governance mechanisms, reference implementations and conformance suites require separate review.
+
+\section{Conclusion}\label{sec:9}
+
+As AI systems increasingly learn from experience, the value of memory depends on more than the ability to retain and retrieve information.
+Memory must also remain trustworthy, understandable and subject to meaningful human control.
+
+This builder-led framework establishes shared definitions, stakeholder roles, guiding principles and goals, grounded in seven practical use-case categories.
+It provides a foundation for examining how memory can improve AI behavior while preserving information about the origin, history and validity of memories, respecting permissions and supporting accountability.
+
+The work complements ongoing efforts to develop interoperable memory systems and open protocols, including the Open Memory Protocol and related initiatives.
+Subsequent work will explore how these conceptual requirements can inform technical specifications, evaluation methods and governance mechanisms, in collaboration with the broader ecosystem.
+
+\section*{Author contributions}
+
+Authors are listed alphabetically by surname.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.17\linewidth-2\tabcolsep\relax}L{\dimexpr 0.27\linewidth-2\tabcolsep\relax}L{\dimexpr 0.56\linewidth-2\tabcolsep\relax}}
+\caption{Author contributions.}\label{tab:3}\\
+\toprule
+\textbf{Author} & \textbf{Section or role} & \textbf{Contribution} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Author} & \textbf{Section or role} & \textbf{Contribution} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{Ari Abelson} &
+  Principles and use cases &
+  Shaped principles for safe reuse of shared memory; identified memory integrity and security risks; proposed tamper-evident accountability and application domains to test the definition. \\
+\addlinespace
+\textbf{Chad Cloes} &
+  Principles, definition, and use cases &
+  Proposed explainability, confidence, feedback, memory health and role-based access; identified token efficiency and vendor lock-in concerns. \\
+\addlinespace
+\textbf{Charles Fan} &
+  Definition and terminology &
+  Distinguished memory by duration, function and location, and distinguished AI-generated, processed and retrieved data. \\
+\addlinespace
+\textbf{Shawkat Kabbara} &
+  Section lead, stakeholders and guiding principles &
+  Drafted guiding principles and review rubric; contributed to mission, definition, versioning and oversight; assembled the review draft. \\
+\addlinespace
+\textbf{Vince Lynch} &
+  Definition, mission, and use cases &
+  Helped frame the mission and co-authored the scope passage; contributed distinctions on parametric and procedural memory and permission for training; contributed the AI-development example. \\
+\addlinespace
+\textbf{William Lyon} &
+  Section lead, use cases &
+  Developed the seven use-case categories, examples, success criteria and risks; proposed transfer tests and contributed sharing dimensions. \\
+\addlinespace
+\textbf{Vasilije Markovic} &
+  Section lead, memory definition &
+  Consolidated definitions, proposed composable objects and operations, reviewed implementation boundaries and taxonomy, and positioned the work alongside OMP. \\
+\addlinespace
+\textbf{Rudraj Mehta} &
+  Section lead, mission and goals &
+  Led drafting and revision of the purpose, mission and goals; distinguished memory versioning from specification revisions; contributed to principles, definition and use cases. \\
+\addlinespace
+\textbf{Manuel Meyer} &
+  Definition, retrieval, and use cases &
+  Distinguished the memory manager, store and requesting agent; proposed permission-, scope-, time- and validity-aware retrieval, provenance, private-device storage and offline synchronization. \\
+\addlinespace
+\textbf{Philip Rathle} &
+  Section lead, related terms; technical chair &
+  Co-authored the scope passage; proposed accessible classification, clarified compliance and reviewed the abstract, mission, versioning, interoperability and functional conformance. \\
+\addlinespace
+\textbf{Barry Ruffner} &
+  Definition and use cases &
+  Identified validity, expiry, confidence, supersession and responsibility for invalidation; proposed storage-neutral wording and memory inspectability; contributed a team-memory example. \\
+\addlinespace
+\textbf{Flavia Sparacino} &
+  Guiding principles, definition, kinds of memory, lifecycle, evaluation, and use cases &
+  Defined spatial memory and authored the spatial-memory use case. Contributed to selective encoding, lifecycle, representation-independent portability, evaluation criteria and scientific references. Proposed a multidimensional memory taxonomy and distinguished memory as a capability from its representations and systems. Introduced an embodied AI and robotics perspective on agent memory. \\
+\addlinespace
+\textbf{Ali Töre} &
+  Definition, related terms, metadata, kinds of memory, and use cases &
+  Drafted proposed revisions to definitions and related terms; contributed interaction-record boundaries, attribution and confidence metadata, commitment classification and examples and a proposed classification test. \\
+\addlinespace
+\textbf{Yu Xu} &
+  Mission and goals, principles, and definition &
+  Proposed distinctions between memory as a capability, a unit of retained information and a memory system; clarified the memory/task-context boundary and proposed an architecture-neutral taxonomy. \\
+\addlinespace
+\textbf{David H. Yang} &
+  Security goal and use cases; case study on memory poisoning &
+  Identified how poisoned memories can propagate within a memory system and persist through derived records; contributed the technical rationale for the illustrative memory-poisoning case. \\
+\addlinespace
+\textbf{Kwiri Yang} &
+  Convening and corresponding author; use cases and review coordination &
+  Conceived and convened the coalition and founding workshop; facilitated collaboration, coordinated section leads and review, and assembled the manuscript for publication. \\
+\end{longtable}}
+
+\section*{Acknowledgments}
+
+We thank the members of the AI Memory Coalition who contributed their expertise during the founding workshop, working sessions and subsequent reviews.
+
+We acknowledge Nikhil Saralkar, Asaf Ben Levy and Simon Hill for their contributions to use cases and discussions of evidence and accountability; Amir Kabbara and Taranjeet Singh for their input on guiding principles, portability and evaluation; and Ara Howard, Michael Tiffany and Henry Shi for their feedback on definitions, auditability, revocation and forgetting.
+
+We also thank Sanjeev Rampal, Arun Rao and Angela H. Chen for their technical and editorial feedback, and Adam Taylor for supporting the coordination of technical review.
+
+\runin{Competing interests} Several authors lead or work for organizations that develop or sell agent memory products and infrastructure, including Cognee, Mem0, MemVerge, Neo4j, Papr AI, and Qdrant.
+Flavia Sparacino is the Founder and CEO of Sensing Places AI, where her research and development activities include embodied AI and spatial memory.
+She received no external funding specifically for this contribution and has no other competing interests to disclose.
+
+\runin{Editorial assistance} AI systems, including Claude and ChatGPT, were used to organize working material, compare meeting records, draft and edit text, produce figures, and compile related work.
+The authors are responsible for the final text, figures and references.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% Listed but not cited in the text
+\nocitefurther{chhikara2025mem0,greshake2023indirect,maharana2024locomo,nist2026agents,packer2023memgpt,park2023generative,rasmussen2025zep,wu2025human,xu2025amem,zhang2024survey}
+\bibliographystylefurther{plainnat}
+\bibliographyfurther{references}
+
+\end{document}
