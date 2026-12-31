@@ -31,7 +31,7 @@ Technical priorities and deliverables will evolve based on ecosystem needs, part
 
 The initiative welcomes contributions from the broader technical community. Members of the QAI Technical Coalition may participate more deeply in working sessions, research, technical development and real-world pilots.
 
-See the [README](README.md#contributing) for how to get involved.
+See the [README](README.md#get-involved) for how to get involved.
 
 ## Leadership
 
