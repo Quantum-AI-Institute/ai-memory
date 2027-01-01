@@ -3,7 +3,9 @@
 Paste this into Claude, ChatGPT or any assistant that can open web links:
 
 ```
-The Quantum AI Institute just released a paper on AI memory, written by experts in the field. Read the paper and use their guide to get me up to speed, so I can join the discussion and weigh in on the opportunities and challenges of AI memory in my own work.
+The Quantum AI Institute just released a paper on AI memory, written by experts in the field, and they're looking for my feedback.
+
+Read the whole paper and use their agent guide to walk me through the big ideas, then let's talk about what it means for my work. As we talk, help me uncover key points I may want to add as I join the discussion on LinkedIn or GitHub.
 
 Paper: https://joinquantum.ai/foundationsforaimemory
 
